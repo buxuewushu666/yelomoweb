@@ -561,6 +561,106 @@ body {
   color: var(--text-light);
 }
 
+/* ===== 投票页面 ===== */
+.poll-container {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 30px;
+  margin: 20px 0;
+  box-shadow: var(--shadow);
+}
+
+.poll-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.poll-header h3 {
+  font-size: 26px;
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+
+.poll-subtitle {
+  color: var(--text-light);
+  font-size: 15px;
+  margin-bottom: 4px;
+}
+
+.poll-total {
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 16px;
+  margin-top: 4px;
+}
+
+.poll-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.poll-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--bg);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all var(--transition);
+  border: 2px solid transparent;
+}
+
+.poll-item:hover {
+  border-color: var(--primary);
+  transform: translateX(4px);
+}
+
+.poll-item.voted {
+  border-color: var(--primary);
+  background: linear-gradient(135deg, var(--secondary), transparent);
+}
+
+.poll-name {
+  width: 110px;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--text);
+  flex-shrink: 0;
+}
+
+.poll-bar-wrap {
+  flex: 1;
+  height: 24px;
+  background: var(--card-bg);
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+}
+
+.poll-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), var(--primary-light));
+  border-radius: 12px;
+  width: 0%;
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.poll-count {
+  width: 40px;
+  text-align: right;
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+.poll-actions {
+  text-align: center;
+  margin-top: 24px;
+}
+
 /* ===== 日常页面 ===== */
 .album-grid {
   display: grid;
@@ -583,11 +683,10 @@ body {
 }
 
 .album-item .photo {
+  width: 100%;
   height: 200px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 64px;
+  object-fit: cover;
+  display: block;
 }
 
 .album-item .caption {

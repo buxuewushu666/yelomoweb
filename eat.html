@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>今天吃什么 | 小黄毛星球</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <a href="index.html" class="nav-brand">🌍 yelomoweb</a>
+    <ul class="nav-links">
+      <li><a href="index.html">🏠 首页</a></li>
+      <li><a href="music.html">🎵 音乐日记</a></li>
+      <li><a href="games.html">🎮 游戏趣事</a></li>
+      <li><a href="daily.html">📷 日常生活</a></li>
+      <li><a href="eat.html" class="active">🍽️ 今天吃什么</a></li>
+      <li><a href="guestbook.html">💬 留言板</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="btn-music" id="bgmBtn" onclick="toggleBGM()">🔇 音乐</button>
+      <button class="btn-dark" onclick="toggleTheme()">🌓 夜间</button>
+    </div>
+  </nav>
+
+  <div class="main-content">
+    <div class="container">
+
+      <div class="page-header">
+        <h2>🍽️ 今天吃什么</h2>
+        <p>小黄毛的每日灵魂拷问——今天到底吃什么！</p>
+      </div>
+
+      <div class="poll-container">
+        <div class="poll-header">
+          <h3>📊 小黄毛今天吃什么</h3>
+          <p class="poll-subtitle">投出你的一票，决定小黄毛的今日菜单！</p>
+          <p class="poll-total" id="pollTotal">共 0 票</p>
+        </div>
+
+        <div class="poll-list" id="pollList">
+          <div class="poll-item" data-food="猪肚鸡" onclick="vote('猪肚鸡')">
+            <span class="poll-name">猪肚鸡</span>
+            <span class="poll-bar-wrap">
+              <span class="poll-bar" id="bar-猪肚鸡"></span>
+            </span>
+            <span class="poll-count" id="count-猪肚鸡">0</span>
+          </div>
+          <div class="poll-item" data-food="老鸭汤" onclick="vote('老鸭汤')">
+            <span class="poll-name">老鸭汤</span>
+            <span class="poll-bar-wrap">
+              <span class="poll-bar" id="bar-老鸭汤"></span>
+            </span>
+            <span class="poll-count" id="count-老鸭汤">0</span>
+          </div>
+          <div class="poll-item" data-food="炸鸡" onclick="vote('炸鸡')">
+            <span class="poll-name">炸鸡</span>
+            <span class="poll-bar-wrap">
+              <span class="poll-bar" id="bar-炸鸡"></span>
+            </span>
+            <span class="poll-count" id="count-炸鸡">0</span>
+          </div>
+          <div class="poll-item" data-food="桂林米粉" onclick="vote('桂林米粉')">
+            <span class="poll-name">桂林米粉</span>
+            <span class="poll-bar-wrap">
+              <span class="poll-bar" id="bar-桂林米粉"></span>
+            </span>
+            <span class="poll-count" id="count-桂林米粉">0</span>
+          </div>
+          <div class="poll-item" data-food="铜锅米线" onclick="vote('铜锅米线')">
+            <span class="poll-name">铜锅米线</span>
+            <span class="poll-bar-wrap">
+              <span class="poll-bar" id="bar-铜锅米线"></span>
+            </span>
+            <span class="poll-count" id="count-铜锅米线">0</span>
+          </div>
+          <div class="poll-item" data-food="打抛饭" onclick="vote('打抛饭')">
+            <span class="poll-name">打抛饭</span>
+            <span class="poll-bar-wrap">
+              <span class="poll-bar" id="bar-打抛饭"></span>
+            </span>
+            <span class="poll-count" id="count-打抛饭">0</span>
+          </div>
+          <div class="poll-item" data-food="冬阴功汤" onclick="vote('冬阴功汤')">
+            <span class="poll-name">冬阴功汤</span>
+            <span class="poll-bar-wrap">
+              <span class="poll-bar" id="bar-冬阴功汤"></span>
+            </span>
+            <span class="poll-count" id="count-冬阴功汤">0</span>
+          </div>
+          <div class="poll-item" data-food="椒麻鸡" onclick="vote('椒麻鸡')">
+            <span class="poll-name">椒麻鸡</span>
+            <span class="poll-bar-wrap">
+              <span class="poll-bar" id="bar-椒麻鸡"></span>
+            </span>
+            <span class="poll-count" id="count-椒麻鸡">0</span>
+          </div>
+          <div class="poll-item" data-food="牛杂煲" onclick="vote('牛杂煲')">
+            <span class="poll-name">牛杂煲</span>
+            <span class="poll-bar-wrap">
+              <span class="poll-bar" id="bar-牛杂煲"></span>
+            </span>
+            <span class="poll-count" id="count-牛杂煲">0</span>
+          </div>
+          <div class="poll-item" data-food="肥牛煲" onclick="vote('肥牛煲')">
+            <span class="poll-name">肥牛煲</span>
+            <span class="poll-bar-wrap">
+              <span class="poll-bar" id="bar-肥牛煲"></span>
+            </span>
+            <span class="poll-count" id="count-肥牛煲">0</span>
+          </div>
+          <div class="poll-item" data-food="酸菜鱼" onclick="vote('酸菜鱼')">
+            <span class="poll-name">酸菜鱼</span>
+            <span class="poll-bar-wrap">
+              <span class="poll-bar" id="bar-酸菜鱼"></span>
+            </span>
+            <span class="poll-count" id="count-酸菜鱼">0</span>
+          </div>
+          <div class="poll-item" data-food="KFC" onclick="vote('KFC')">
+            <span class="poll-name">KFC</span>
+            <span class="poll-bar-wrap">
+              <span class="poll-bar" id="bar-KFC"></span>
+            </span>
+            <span class="poll-count" id="count-KFC">0</span>
+          </div>
+          <div class="poll-item" data-food="鲜虾蟹籽饺" onclick="vote('鲜虾蟹籽饺')">
+            <span class="poll-name">鲜虾蟹籽饺</span>
+            <span class="poll-bar-wrap">
+              <span class="poll-bar" id="bar-鲜虾蟹籽饺"></span>
+            </span>
+            <span class="poll-count" id="count-鲜虾蟹籽饺">0</span>
+          </div>
+          <div class="poll-item" data-food="跷脚牛肉" onclick="vote('跷脚牛肉')">
+            <span class="poll-name">跷脚牛肉</span>
+            <span class="poll-bar-wrap">
+              <span class="poll-bar" id="bar-跷脚牛肉"></span>
+            </span>
+            <span class="poll-count" id="count-跷脚牛肉">0</span>
+          </div>
+          <div class="poll-item" data-food="隐藏" onclick="vote('隐藏')">
+            <span class="poll-name">隐藏</span>
+            <span class="poll-bar-wrap">
+              <span class="poll-bar" id="bar-隐藏"></span>
+            </span>
+            <span class="poll-count" id="count-隐藏">0</span>
+          </div>
+        </div>
+
+        <div class="poll-actions">
+          <button class="btn-submit" onclick="resetPoll()">🔄 重置投票</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>💛 小黄毛星球 yelomoweb © 2026 ｜ 今天吃点什么呢 🤔</p>
+  </footer>
+
+  <div class="overlay" id="popupOverlay" onclick="closePopup()"></div>
+  <div class="theme-popup" id="themePopup">
+    <div class="popup-icon" id="popupIcon">🌙</div>
+    <h3 id="popupMsg">天黑啦～ 小黄毛要睡觉啦！</h3>
+    <p>点击关闭继续探索小黄毛星球 🌟</p>
+    <button class="btn-popup" onclick="closePopup()">好的！</button>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

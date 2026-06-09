@@ -6,7 +6,7 @@ function toggleTheme() {
   const isDark = current === 'dark';
   const newTheme = isDark ? 'light' : 'dark';
 
-  showThemePopup(isDark);
+  showThemePopup(newTheme === 'dark');
 
   document.documentElement.setAttribute('data-theme', newTheme);
   localStorage.setItem('yelomoweb-theme', newTheme);
@@ -160,7 +160,6 @@ function escapeHtml(text) {
 }
 
 // ===== 音乐播放器（周杰伦 - 晴天）=====
-// 完全本地播放：优先 MP3 → 备选 WAV（内置合成）→ 最终 Web Audio API
 let qingtianSynth = null;
 
 function toggleSong() {
@@ -168,24 +167,12 @@ function toggleSong() {
   const btn = document.getElementById('playBtn');
   if (!player.dataset.initialized) {
     player.dataset.initialized = 'true';
-    player.src = 'audio/qingtian.mp3';
-    player.addEventListener('error', function tryFallback() {
-      if (!player.dataset.fallbackAttempted) {
-        player.dataset.fallbackAttempted = 'true';
-        player.src = 'audio/qingtian.wav';
-        player.load();
-        player.addEventListener('error', function() {
-          startQingtianSynth();
-        }, { once: true });
-      }
-    }, { once: true });
+    player.src = 'yp/周杰伦-晴天.mp3';
     player.load();
   }
-  if (player.paused && !player.dataset.usingSynth) {
+  if (player.paused) {
     player.play().catch(function() { startQingtianSynth(); });
     btn.textContent = '⏸ 暂停';
-  } else if (player.dataset.usingSynth) {
-    toggleQingtianSynth();
   } else {
     player.pause();
     btn.textContent = '▶ 播放';
@@ -256,6 +243,60 @@ function seekSong(e) {
   player.currentTime = pct * player.duration;
 }
 
+// ===== 投票功能 =====
+const foodList = ['猪肚鸡','老鸭汤','炸鸡','桂林米粉','铜锅米线','打抛饭','冬阴功汤','椒麻鸡','牛杂煲','肥牛煲','酸菜鱼','KFC','鲜虾蟹籽饺','跷脚牛肉','隐藏'];
+
+function loadPoll() {
+  const data = JSON.parse(localStorage.getItem('yelomoweb-poll') || '{}');
+  let total = 0;
+  foodList.forEach(function(f) {
+    const count = data[f] || 0;
+    total += count;
+    const bar = document.getElementById('bar-' + f);
+    const cnt = document.getElementById('count-' + f);
+    if (bar) bar.style.width = '0%';
+    if (cnt) cnt.textContent = count;
+  });
+  if (total > 0) {
+    foodList.forEach(function(f) {
+      const count = data[f] || 0;
+      const bar = document.getElementById('bar-' + f);
+      if (bar) bar.style.width = (count / total * 100) + '%';
+    });
+  }
+  const totalEl = document.getElementById('pollTotal');
+  if (totalEl) totalEl.textContent = '共 ' + total + ' 票';
+  document.querySelectorAll('.poll-item').forEach(function(el) {
+    el.classList.remove('voted');
+  });
+  const voted = localStorage.getItem('yelomoweb-poll-voted');
+  if (voted) {
+    document.querySelectorAll('.poll-item').forEach(function(el) {
+      if (el.dataset.food === voted) el.classList.add('voted');
+    });
+  }
+}
+
+function vote(food) {
+  const voted = localStorage.getItem('yelomoweb-poll-voted');
+  if (voted) {
+    alert('你已经投过票啦！选的是「' + voted + '」😋');
+    return;
+  }
+  const data = JSON.parse(localStorage.getItem('yelomoweb-poll') || '{}');
+  data[food] = (data[food] || 0) + 1;
+  localStorage.setItem('yelomoweb-poll', JSON.stringify(data));
+  localStorage.setItem('yelomoweb-poll-voted', food);
+  loadPoll();
+}
+
+function resetPoll() {
+  if (!confirm('确定要重置所有投票吗？🤔')) return;
+  localStorage.removeItem('yelomoweb-poll');
+  localStorage.removeItem('yelomoweb-poll-voted');
+  loadPoll();
+}
+
 // ===== 初始化 =====
 document.addEventListener('DOMContentLoaded', function() {
   // 恢复主题
@@ -267,6 +308,9 @@ document.addEventListener('DOMContentLoaded', function() {
   // 留言板初始化
   loadMessages();
   setRandomQuestion();
+
+  // 投票初始化
+  loadPoll();
 
   // 音乐播放器时间更新
   const songPlayer = document.getElementById('songPlayer');
