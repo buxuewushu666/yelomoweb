@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>日常生活 | 小黄毛星球</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <a href="index.html" class="nav-brand">🌍 yelomoweb</a>
+    <ul class="nav-links">
+      <li><a href="index.html">🏠 首页</a></li>
+      <li><a href="music.html">🎵 音乐日记</a></li>
+      <li><a href="games.html">🎮 游戏趣事</a></li>
+      <li><a href="daily.html" class="active">📷 日常生活</a></li>
+      <li><a href="guestbook.html">💬 留言板</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="btn-music" id="bgmBtn" onclick="toggleBGM()">🔇 音乐</button>
+      <button class="btn-dark" onclick="toggleTheme()">🌓 夜间</button>
+    </div>
+  </nav>
+
+  <div class="main-content">
+    <div class="container">
+
+      <div class="page-header">
+        <h2>📷 日常生活</h2>
+        <p>用照片定格小黄毛的快乐日常</p>
+      </div>
+
+      <!-- 相册 -->
+      <div class="album-grid">
+        <div class="album-item">
+          <div class="photo">☕</div>
+          <div class="caption">今天的咖啡拉花成功啦！☕✨</div>
+        </div>
+        <div class="album-item">
+          <div class="photo">🌅</div>
+          <div class="caption">傍晚的天空像打翻的调色盘 🎨</div>
+        </div>
+        <div class="album-item">
+          <div class="photo">🐱</div>
+          <div class="caption">路边遇到的小猫咪，超级黏人 🥹</div>
+        </div>
+        <div class="album-item">
+          <div class="photo">🍜</div>
+          <div class="caption">自己做的拉面，卖相还不错吧？😋</div>
+        </div>
+        <div class="album-item">
+          <div class="photo">🌺</div>
+          <div class="caption">公园里的花开了，好美呀 🌸</div>
+        </div>
+        <div class="album-item">
+          <div class="photo">📚</div>
+          <div class="caption">今天读了一本超有趣的书！</div>
+        </div>
+        <div class="album-item">
+          <div class="photo">🎂</div>
+          <div class="caption">朋友给我烤的小蛋糕，可爱吧 🥺</div>
+        </div>
+        <div class="album-item">
+          <div class="photo">🌧️</div>
+          <div class="caption">下雨天窝在家听音乐，太舒服了 🎵</div>
+        </div>
+        <div class="album-item">
+          <div class="photo">🏃</div>
+          <div class="caption">今天运动了！奖励自己一杯奶茶 🧋</div>
+        </div>
+        <div class="album-item">
+          <div class="photo">🎄</div>
+          <div class="caption">街角的圣诞装饰，好有氛围感 ✨</div>
+        </div>
+        <div class="album-item">
+          <div class="photo">✈️</div>
+          <div class="caption">在机场等飞机，期待旅行！🗺️</div>
+        </div>
+        <div class="album-item">
+          <div class="photo">🎬</div>
+          <div class="caption">看了场电影，包场的感觉太爽了 🍿</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>💛 小黄毛星球 yelomoweb © 2026 ｜ 记录生活中的小美好 💛</p>
+  </footer>
+
+  <div class="overlay" id="popupOverlay" onclick="closePopup()"></div>
+  <div class="theme-popup" id="themePopup">
+    <div class="popup-icon" id="popupIcon">🌙</div>
+    <h3 id="popupMsg">天黑啦～ 小黄毛要睡觉啦！</h3>
+    <p>点击关闭继续探索小黄毛星球 🌟</p>
+    <button class="btn-popup" onclick="closePopup()">好的！</button>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

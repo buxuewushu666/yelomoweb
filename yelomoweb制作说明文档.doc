@@ -1,0 +1,238 @@
+<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View></w:WordDocument></xml><![endif]-->
+<style>
+body { font-family: '微软雅黑','Segoe UI',sans-serif; max-width: 900px; margin: 40px auto; padding: 0 30px; color: #333; line-height: 2.0; font-size: 12pt; }
+h1 { color: #FF8C42; border-bottom: 4px solid #FFE66D; padding-bottom: 12px; font-size: 26pt; text-align: center; }
+h2 { color: #FF8C42; margin-top: 35px; border-left: 6px solid #FFE66D; padding-left: 14px; font-size: 18pt; }
+h3 { color: #4A3728; font-size: 14pt; margin-top: 22px; }
+p { margin: 10px 0; text-indent: 2em; }
+ul, ol { margin: 10px 0 10px 30px; }
+li { margin: 5px 0; }
+table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 11pt; }
+th, td { border: 1px solid #999; padding: 8px 12px; text-align: left; }
+th { background: #FFE66D; color: #4A3728; font-weight: bold; }
+.note { background: #FFF8F0; border-left: 6px solid #FF8C42; padding: 14px 18px; margin: 18px 0; }
+.warn { background: #FFF3CD; border-left: 6px solid #FFC107; padding: 14px 18px; margin: 18px 0; }
+.center { text-align: center; text-indent: 0; }
+.bold { font-weight: bold; color: #FF8C42; }
+</style>
+</head>
+<body>
+
+<h1>🌍 yelomoweb 「小黄毛星球」<br>网站制作说明文档</h1>
+
+<p class="center"><b>作者：</b>小黄毛 &nbsp;&nbsp; <b>项目名称：</b>yelomoweb - 小黄毛星球<br>
+<b>制作工具：</b>Adobe Dreamweaver / 纯手工编写 &nbsp;&nbsp; <b>更新日期：</b>2026年6月9日</p>
+
+<div class="note">
+<p style="text-indent:0;"><b>📌 项目概述：</b></p>
+<p style="text-indent:0;">「小黄毛星球」是一个治愈搞怪风个人网站。使用暖橘 + 奶白 + 浅鹅黄的配色方案，搭配圆角卡片和手绘风格元素。包含首页、音乐日记（《晴天》播放器）、游戏趣事（瓦罗兰特视频专题）、日常生活相册、互动留言板共5个页面。所有资源完全本地化，无需网络即可正常浏览。</p>
+</div>
+
+<h2>一、网站整体方案</h2>
+
+<h3>1.1 网站定位</h3>
+<p>主打轻松沙雕、日常趣味，线上专属小窝，记录脑洞、趣事、小爱好，访客互动留言，氛围活泼接地气。</p>
+
+<h3>1.2 视觉 &amp; 配色</h3>
+<table>
+  <tr><th>项目</th><th>内容</th></tr>
+  <tr><td>主色</td><td>暖橘 #FF8C42</td></tr>
+  <tr><td>辅色</td><td>奶白 #FFF8F0</td></tr>
+  <tr><td>点缀色</td><td>浅鹅黄 #FFE66D</td></tr>
+  <tr><td>卡片背景</td><td>纯白 #FFFFFF / 深色模式 #2D2D44</td></tr>
+  <tr><td>字体</td><td>Segoe UI + PingFang SC + 微软雅黑</td></tr>
+  <tr><td>设计元素</td><td>圆角卡片、手绘元素、动态表情、悬浮动画</td></tr>
+</table>
+
+<h3>1.3 页面结构</h3>
+<table>
+  <tr><th>#</th><th>页面</th><th>文件</th><th>功能</th></tr>
+  <tr><td>1</td><td>首页</td><td>index.html</td><td>大字标语、悬浮动画、趣味标签、导航卡片</td></tr>
+  <tr><td>2</td><td>音乐日记</td><td>music.html</td><td>HTML5播放器播放《晴天》，带进度条可拖拽</td></tr>
+  <tr><td>3</td><td>游戏趣事</td><td>games.html</td><td>全部瓦罗兰特内容，7个MP4视频正常播放</td></tr>
+  <tr><td>4</td><td>日常生活</td><td>daily.html</td><td>12格生活相册</td></tr>
+  <tr><td>5</td><td>留言板</td><td>guestbook.html</td><td>留言 + 12条随机趣味回复 + 每日提问</td></tr>
+</table>
+
+<h3>1.4 特色功能</h3>
+<ul>
+  <li><b>🎵 HTML5 音乐播放器《晴天》</b> — 三级备选：MP3 → WAV → Web Audio API 合成</li>
+  <li><b>🎥 视频播放器</b> — 瓦罗兰特专题，7个MP4视频带原生控制器</li>
+  <li><b>🌓 夜间模式</b> — 切换时弹出「天黑啦/天亮啦」趣味弹窗</li>
+  <li><b>🎵 背景音乐</b> — 本地WAV格式轻快纯音，一键开关，无需网络</li>
+  <li><b>💬 趣味留言回复</b> — 12条预设搞笑短句随机回复</li>
+  <li><b>❓ 每日随机提问</b> — 每次刷新随机显示互动问题</li>
+  <li><b>🫧 动态悬浮元素</b> — 小猫、气泡、小人漂浮动画</li>
+</ul>
+
+<h2>二、文件结构与路径说明</h2>
+
+<table>
+  <tr><th>类型</th><th>路径（相对路径）</th><th>大小</th><th>说明</th></tr>
+  <tr><td>HTML</td><td>./index.html</td><td>3.8KB</td><td>首页</td></tr>
+  <tr><td>HTML</td><td>./music.html</td><td>4.9KB</td><td>音乐日记</td></tr>
+  <tr><td>HTML</td><td>./games.html</td><td>6.3KB</td><td>游戏趣事（瓦罗兰特）</td></tr>
+  <tr><td>HTML</td><td>./daily.html</td><td>3.8KB</td><td>日常生活</td></tr>
+  <tr><td>HTML</td><td>./guestbook.html</td><td>2.6KB</td><td>互动留言板</td></tr>
+  <tr><td>CSS</td><td>./css/style.css</td><td>12.4KB</td><td>全局样式</td></tr>
+  <tr><td>JS</td><td>./js/script.js</td><td>9.6KB</td><td>全局交互脚本</td></tr>
+  <tr><td>音频</td><td>./audio/qingtian.wav</td><td>529KB</td><td>《晴天》备选音频（内置合成）</td></tr>
+  <tr><td>音频</td><td>./audio/bgm.wav</td><td>441KB</td><td>背景音乐（环境音）</td></tr>
+  <tr><td>视频</td><td>./vctshipin/xxx.mp4</td><td>~5MB×7</td><td>7个瓦罗兰特游戏视频</td></tr>
+  <tr><td>图片</td><td>./images/</td><td>-</td><td>图片资源目录（可自行添加）</td></tr>
+  <tr><td>文档</td><td>./yelomoweb制作说明文档.doc</td><td>12KB</td><td>本Word说明文档</td></tr>
+</table>
+
+<h2>三、跨电脑兼容性方案（核心）</h2>
+
+<div class="warn">
+<p style="text-indent:0;"><b>⚠️ 关键说明：</b>本网站<u>完全不需要网络</u>，所有资源均存放在本地文件夹中。以下为兼容性保障措施：</p>
+</div>
+
+<h3>3.1 所有路径使用相对路径</h3>
+<p>所有链接（CSS、JS、视频、音频、页面跳转）均使用相对路径，如 css/style.css、vctshipin/xxx.mp4、audio/qingtian.wav。只要保持 yelomoweb 文件夹内部结构不变，在任何电脑上都能正确找到资源。</p>
+
+<h3>3.2 完全离线可用（无网络依赖）</h3>
+<ul>
+  <li>已移除所有在线URL引用（已删除 SoundHelix 等外部链接）</li>
+  <li>背景音乐使用本地 audio/bgm.wav</li>
+  <li>《晴天》播放器使用本地 audio/qingtian.wav（备选）</li>
+  <li>视频全部为本地 vctshipin/*.mp4 文件</li>
+  <li>不引用任何CDN、字体库或在线API</li>
+</ul>
+
+<h3>3.3 音频三级容错机制</h3>
+<p>《晴天》播放器采用三级备选方案：</p>
+<ol>
+  <li><b>第一级：audio/qingtian.mp3</b> — 用户从正版平台下载后放入 audio 文件夹即可</li>
+  <li><b>第二级：audio/qingtian.wav</b> — 内置的C大调和弦WAV文件，所有浏览器均支持</li>
+  <li><b>第三级：Web Audio API 合成</b> — 使用浏览器内置API生成简单旋律（C大调音阶），极端情况仍可用</li>
+</ol>
+<p>无论哪一级成功，均无需网络连接。</p>
+
+<h3>3.4 字体回退栈</h3>
+<p>font-family: 'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif；Windows、macOS、Linux 均有后备字体，不会出现乱码。</p>
+
+<h3>3.5 视频格式兼容性</h3>
+<p>所有视频使用 H.264 编码的 MP4 格式，兼容 Chrome、Edge、Firefox、Safari 等所有现代浏览器。</p>
+
+<h3>3.6 零部署要求</h3>
+<p>纯静态网页，无需安装任何软件或服务器。将整个 yelomoweb 文件夹复制到U盘或发送给他人，双击 index.html 即可浏览全部内容。</p>
+
+<h2>四、制作步骤详解</h2>
+
+<h3>4.1 项目初始化</h3>
+<ol>
+  <li>在桌面创建 yelomoweb 文件夹。</li>
+  <li>内部创建 css/、js/、images/、audio/、vctshipin/ 子文件夹。</li>
+</ol>
+
+<h3>4.2 全局样式（css/style.css）</h3>
+<p>使用 CSS 变量（:root）统一定义配色。夜间模式通过 [data-theme="dark"] 选择器覆盖变量。导航栏 fixed 定位 + backdrop-filter 毛玻璃。首页 @keyframes floatAround 悬浮动画。响应式 @media (max-width: 768px) 适配手机。</p>
+
+<h3>4.3 全局脚本（js/script.js）</h3>
+<ul>
+  <li><b>夜间模式</b>：切换 data-theme + localStorage 持久化 + 趣味弹窗</li>
+  <li><b>《晴天》播放器</b>：三级备选（MP3→WAV→Web Audio API），带进度条和拖拽跳转</li>
+  <li><b>背景音乐</b>：本地 audio/bgm.wav，一键开关，离线可用</li>
+  <li><b>留言板</b>：表单提交 → 随机回复 → localStorage 存储（最多50条）</li>
+  <li><b>自动加载</b>：DOMContentLoaded 时恢复主题、加载留言、设置随机提问</li>
+</ul>
+
+<h3>4.4 首页（index.html）</h3>
+<p>Hero 区域：大标题 + 4个悬浮动画元素（猫🐱/气泡🫧/小人🕺/星星🌟）+ 趣味身份标签 + 4张导航卡片 + 星球公告区。</p>
+
+<h3>4.5 音乐日记（music.html）</h3>
+<p>核心为《晴天》HTML5播放器：</p>
+<ul>
+  <li>&lt;audio&gt; 标签 + JavaScript 控制播放/暂停</li>
+  <li>带可拖拽进度条、播放时间显示</li>
+  <li>三级备选：MP3 → WAV → Web Audio API</li>
+  <li>下方展示常听排行榜TOP5 + 音乐日记本</li>
+</ul>
+
+<h3>4.6 游戏趣事 - 瓦罗兰特专题（games.html）</h3>
+<p>全部内容改为瓦罗兰特相关：</p>
+<ul>
+  <li>&lt;video&gt; 标签嵌入 vctshipin/ 中7个 MP4 文件</li>
+  <li>每个视频带 controls 属性（播放/暂停/进度条/音量/全屏）</li>
+  <li>「高光时刻」+「更多精彩录像」两个分区</li>
+  <li>附瓦罗兰特数据统计（段位、常用英雄、成就）</li>
+</ul>
+
+<h3>4.7 日常生活（daily.html）</h3>
+<p>12格相册网格，Emoji 代表照片，鼠标悬停放大效果。</p>
+
+<h3>4.8 互动留言板（guestbook.html）</h3>
+<p>每日随机提问 + 留言表单（Enter发送）+ 12条搞笑回复 + localStorage 存储历史留言。</p>
+
+<h2>五、Dreamweaver 使用指南</h2>
+<ol>
+  <li>打开 Adobe Dreamweaver → 站点 → 新建站点</li>
+  <li>站点名称：yelomoweb，本地文件夹选择 yelomoweb 文件夹</li>
+  <li>使用「拆分视图」同时查看设计和代码</li>
+  <li>按 F12 在浏览器预览</li>
+  <li>可将导航栏制作为模板（.dwt），实现批量修改</li>
+</ol>
+
+<h2>六、关于音频素材</h2>
+<div class="note">
+<p style="text-indent:0;"><b>🎵 替换《晴天》真实音频：</b></p>
+<ol>
+  <li>从正版平台下载 周杰伦《晴天》MP3 文件</li>
+  <li>命名为 qingtian.mp3</li>
+  <li>放入 yelomoweb/audio/ 文件夹</li>
+  <li>刷新 music.html 即可播放真实音频</li>
+</ol>
+<p style="text-indent:0;">若没有MP3，播放器会自动使用 audio/qingtian.wav（内置合成音频）或 Web Audio API 合成旋律。</p>
+</div>
+
+<h2>七、视频素材清单</h2>
+<table>
+  <tr><th>文件名</th><th>大小</th><th>页面标题</th></tr>
+  <tr><td>vctshipin/3c2a3299....mp4</td><td>5.6 MB</td><td>残局 1v3 翻盘</td></tr>
+  <tr><td>vctshipin/5a9daea9....mp4</td><td>4.3 MB</td><td>狙神附体</td></tr>
+  <tr><td>vctshipin/abe0fe18....mp4</td><td>4.6 MB</td><td>队友搞笑瞬间</td></tr>
+  <tr><td>vctshipin/b3b2d759....mp4</td><td>4.4 MB</td><td>战术进攻回合</td></tr>
+  <tr><td>vctshipin/eb74a6d7....mp4</td><td>4.4 MB</td><td>防守教学局</td></tr>
+  <tr><td>vctshipin/ef8771d1....mp4</td><td>5.2 MB</td><td>排位赛高光</td></tr>
+  <tr><td>vctshipin/f6c57a37....mp4</td><td>3.9 MB</td><td>娱乐模式欢乐多</td></tr>
+</table>
+
+<h2>八、功能拓展建议</h2>
+<ul>
+  <li>接入后端数据库（PHP + MySQL / Node.js + MongoDB）实现真实留言存储</li>
+  <li>使用 GitHub Pages / Vercel 免费部署上线</li>
+  <li>添加更多 CSS 动效（Animate.css / GSAP）</li>
+  <li>完善 SEO meta 标签</li>
+</ul>
+
+<h2>九、完整文件清单</h2>
+<table>
+  <tr><th>文件/文件夹</th><th>类型</th><th>说明</th></tr>
+  <tr><td>index.html</td><td>HTML</td><td>首页</td></tr>
+  <tr><td>music.html</td><td>HTML</td><td>音乐日记（《晴天》播放器）</td></tr>
+  <tr><td>games.html</td><td>HTML</td><td>瓦罗兰特视频集锦</td></tr>
+  <tr><td>daily.html</td><td>HTML</td><td>日常生活相册</td></tr>
+  <tr><td>guestbook.html</td><td>HTML</td><td>互动留言板</td></tr>
+  <tr><td>css/style.css</td><td>CSS</td><td>全局样式</td></tr>
+  <tr><td>js/script.js</td><td>JavaScript</td><td>交互脚本（离线可用）</td></tr>
+  <tr><td>audio/qingtian.wav</td><td>WAV</td><td>《晴天》备选音频</td></tr>
+  <tr><td>audio/bgm.wav</td><td>WAV</td><td>背景音乐</td></tr>
+  <tr><td>vctshipin/</td><td>文件夹</td><td>7个瓦罗兰特游戏视频</td></tr>
+  <tr><td>images/</td><td>文件夹</td><td>图片目录</td></tr>
+  <tr><td>yelomoweb制作说明文档.doc</td><td>Word</td><td>本制作说明文档</td></tr>
+</table>
+
+<p class="center" style="margin-top:40px;color:#FF8C42;font-size:16pt;font-weight:bold;">
+🌟 小黄毛星球，治愈你的每一天 🌟<br>
+完全离线可用 · 复制即用 · 无需网络
+</p>
+
+<p class="center" style="color:#999;">— 全文完 —</p>
+
+</body>
+</html>

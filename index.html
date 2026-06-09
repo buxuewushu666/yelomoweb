@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>小黄毛星球 | yelomoweb</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- 顶部导航 -->
+  <nav class="navbar">
+    <a href="index.html" class="nav-brand">🌍 yelomoweb</a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">🏠 首页</a></li>
+      <li><a href="music.html">🎵 音乐日记</a></li>
+      <li><a href="games.html">🎮 游戏趣事</a></li>
+      <li><a href="daily.html">📷 日常生活</a></li>
+      <li><a href="guestbook.html">💬 留言板</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="btn-music" id="bgmBtn" onclick="toggleBGM()">🔇 音乐</button>
+      <button class="btn-dark" onclick="toggleTheme()">🌓 夜间</button>
+    </div>
+  </nav>
+
+  <!-- 主内容 -->
+  <div class="main-content">
+    <div class="container">
+
+      <!-- Hero 区域 -->
+      <section class="hero">
+        <h1>✨ 欢迎进入小黄毛星球 ✨</h1>
+        <p class="subtitle">一个治愈又沙雕的线上小窝 🐱</p>
+
+        <!-- 悬浮元素 -->
+        <div class="floating-elements">
+          <span class="float-item">🐱</span>
+          <span class="float-item">🫧</span>
+          <span class="float-item">🕺</span>
+          <span class="float-item">🌟</span>
+        </div>
+
+        <!-- 趣味标签 -->
+        <div class="tags">
+          <span class="tag">🎯 业余脑洞选手</span>
+          <span class="tag">😆 快乐一级选手</span>
+          <span class="tag">🐟 摸鱼爱好者</span>
+          <span class="tag">🎨 白日梦专家</span>
+        </div>
+      </section>
+
+      <!-- 导航卡片 -->
+      <section class="nav-cards">
+        <a href="music.html" class="nav-card">
+          <span class="icon">🎵</span>
+          <h3>音乐日记</h3>
+          <p>每日一首好歌，记录心情旋律</p>
+        </a>
+        <a href="games.html" class="nav-card">
+          <span class="icon">🎮</span>
+          <h3>游戏趣事</h3>
+          <p>分享游戏中的快乐瞬间</p>
+        </a>
+        <a href="daily.html" class="nav-card">
+          <span class="icon">📷</span>
+          <h3>日常生活</h3>
+          <p>用照片记录小确幸</p>
+        </a>
+        <a href="guestbook.html" class="nav-card">
+          <span class="icon">💬</span>
+          <h3>互动留言</h3>
+          <p>来和小黄毛聊天吧</p>
+        </a>
+      </section>
+
+      <!-- 星球公告 -->
+      <section class="guestbook-form" style="text-align:center;">
+        <h3 style="font-size:22px;color:var(--primary);margin-bottom:12px;">🌍 小黄毛星球公告</h3>
+        <p style="color:var(--text-light);font-size:15px;line-height:1.8;">
+          欢迎来到小黄毛星球！这里是一个治愈又搞怪的线上小窝 🏠<br>
+          你可以在这里听音乐、看游戏趣事、浏览日常照片，<br>
+          还可以在留言板和小黄毛聊天互动哦～<br>
+          <strong style="color:var(--primary);">希望你在这里玩得开心！💛</strong>
+        </p>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- 页脚 -->
+  <footer class="footer">
+    <p>💛 小黄毛星球 yelomoweb © 2026 ｜ 治愈你的每一天 💛</p>
+  </footer>
+
+  <!-- 夜间模式弹窗 -->
+  <div class="overlay" id="popupOverlay" onclick="closePopup()"></div>
+  <div class="theme-popup" id="themePopup">
+    <div class="popup-icon" id="popupIcon">🌙</div>
+    <h3 id="popupMsg">天黑啦～ 小黄毛要睡觉啦！</h3>
+    <p>点击关闭继续探索小黄毛星球 🌟</p>
+    <button class="btn-popup" onclick="closePopup()">好的！</button>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
